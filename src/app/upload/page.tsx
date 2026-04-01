@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import * as XLSX from "xlsx";
-import { supabase } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { executeCalculation } from "@/lib/calculation";
 
 export default function UploadPage() {
@@ -14,6 +14,11 @@ export default function UploadPage() {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, tableName: string) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    if (!supabase) {
+      setMessage({ type: "error", text: "Supabase 未配置，请检查环境变量" });
+      return;
+    }
 
     setUploading(true);
     setMessage(null);

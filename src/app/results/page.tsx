@@ -21,6 +21,12 @@ export default function ResultsPage() {
   }, []);
 
   const fetchResults = async () => {
+    if (!supabase) {
+      setError("Supabase 未配置，请检查环境变量");
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data, error } = await supabase
         .from("results")
